@@ -5,7 +5,8 @@ set -e -x
 echo "Fetching"
 
 set +x
-PKEY=/tmp/pkey
+PKEY=$(mktemp)
+trap 'rm -f "${PKEY}"' EXIT
 echo "${GIT_CLONE_KEY}" > "${PKEY}"
 echo >> "${PKEY}"
 chmod 0400 "${PKEY}"
@@ -27,8 +28,6 @@ do
   git pull
   popd > /dev/null
 done
-
-rm -f "${PKEY}"
 
 pkill -SIGHUP bosh-hub
 
