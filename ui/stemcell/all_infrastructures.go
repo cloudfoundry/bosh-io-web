@@ -87,7 +87,7 @@ var (
 	}
 	wardenInfrastructure = Infrastructure{
 		Name:             "warden",
-		Title:            "Warden (Docker CPI)",
+		Title:            "OCI Container Image",
 		DocumentationURL: "/docs/docker-cpi/",
 		SupportedHypervisors: InfrastructureHypervisors{
 			{
