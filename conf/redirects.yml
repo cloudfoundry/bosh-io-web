@@ -97,7 +97,9 @@
 /docs/openstack-light-stemcells.html: /docs/openstack-light-stemcells/
 /docs/openstack-multiple-networks.html: /docs/openstack-multiple-networks/
 /docs/openstack-nova-networking.html: /docs/openstack-nova-networking/
-/docs/openstack-registry.html: /docs/openstack-registry/
+/docs/openstack-registry.html: &openstack-registry /docs/openstack-cpi/
+/docs/openstack-registry/: *openstack-registry
+/docs/openstack-registry: *openstack-registry
 /docs/openstack-self-signed-endpoints.html: /docs/openstack-self-signed-endpoints/
 /docs/package-vendoring.html: /docs/package-vendoring/
 /docs/packages.html: /docs/packages/
