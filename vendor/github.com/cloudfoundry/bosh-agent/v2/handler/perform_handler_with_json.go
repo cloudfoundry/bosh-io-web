@@ -110,11 +110,15 @@ func truncateExceptionResponse(excResp exceptionResponse, maxLength int) (except
 		headBytes := contentBytes / 2
 		tailBytes := contentBytes - headBytes
 
-		// Trim head backwards to a valid UTF-8 rune boundary.
-		head := msg[:headBytes]
-		for len(head) > 0 && !utf8.ValidString(head) {
-			head = head[:len(head)-1]
+		// Check only the rune at the cut. JSON handles malformed bytes within the head.
+		runeStart := headBytes
+		for runeStart > 0 && headBytes-runeStart < utf8.UTFMax-1 && !utf8.RuneStart(msg[runeStart]) {
+			runeStart--
 		}
+		if _, size := utf8.DecodeRuneInString(msg[runeStart:]); runeStart+size > headBytes {
+			headBytes = runeStart
+		}
+		head := msg[:headBytes]
 
 		// Trim tail forwards past any UTF-8 continuation bytes (0x80–0xBF)
 		// that would be invalid at the start of a string.
@@ -151,6 +155,20 @@ func truncateExceptionResponse(excResp exceptionResponse, maxLength int) (except
 	return exceptionResponse{}, false
 }
 
+func fitValueResponse(value FittableValue, maxLength int) ([]byte, bool) {
+	wrapper, err := json.Marshal(valueResponse{})
+	if err != nil {
+		return nil, false
+	}
+	wrapperOverhead := len(wrapper) - len("null")
+
+	respJSON, err := json.Marshal(valueResponse{Value: value.FitWithin(maxLength - wrapperOverhead)})
+	if err != nil || len(respJSON) > maxLength {
+		return nil, false
+	}
+	return respJSON, true
+}
+
 func marshalResponse(response Response, maxResponseLength int, logger boshlog.Logger) ([]byte, error) {
 	respJSON, err := json.Marshal(response)
 	if err != nil {
@@ -178,6 +196,15 @@ func marshalResponse(response Response, maxResponseLength int, logger boshlog.Lo
 					if err == nil && len(respJSON) <= maxResponseLength {
 						logger.Warn(mbusHandlerLogTag, "Response too large, exception message truncated to fit within %d bytes", maxResponseLength)
 						return respJSON, nil
+					}
+				}
+			}
+
+			if valResp, ok := shortened.(valueResponse); ok {
+				if fittable, ok := valResp.Value.(FittableValue); ok {
+					if fitted, ok := fitValueResponse(fittable, maxResponseLength); ok {
+						logger.Warn(mbusHandlerLogTag, "Response too large, value cut to fit within %d bytes", maxResponseLength)
+						return fitted, nil
 					}
 				}
 			}
