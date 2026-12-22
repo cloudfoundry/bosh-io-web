@@ -87,8 +87,8 @@ var (
 	}
 	wardenInfrastructure = Infrastructure{
 		Name:             "warden",
-		Title:            "Warden (BOSH Lite)",
-		DocumentationURL: "/docs/warden-cpi/",
+		Title:            "OCI Container Image",
+		DocumentationURL: "/docs/docker-cpi/",
 		SupportedHypervisors: InfrastructureHypervisors{
 			{
 				Hypervisor: boshliteHypervisor,
@@ -98,7 +98,7 @@ var (
 	ociInfrastructure = Infrastructure{
 		Name:             "oci",
 		Title:            "OCI Container Image",
-		DocumentationURL: "/docs/bosh-lite/",
+		DocumentationURL: "/docs/docker-cpi/",
 		SupportedHypervisors: InfrastructureHypervisors{
 			{
 				Hypervisor: containerHypervisor,
