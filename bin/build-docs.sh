@@ -12,4 +12,4 @@ docker run --rm -it \
   -v "${PWD}/docs-bosh:/docs" \
   -v "${PWD}/templates/docs:/site" \
   zensical/zensical:0.1.8 \
-  build --site-dir=/site
+  build
