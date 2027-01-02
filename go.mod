@@ -12,15 +12,15 @@ require (
 	github.com/go-martini/martini v0.0.0-20170121215854-22fa46961aab
 	github.com/martini-contrib/render v0.0.0-20150707142108-ec18f8345a11
 	github.com/microcosm-cc/bluemonday v1.0.27
-	github.com/onsi/ginkgo/v2 v2.40.3
-	github.com/onsi/gomega v1.47.2
+	github.com/onsi/ginkgo/v2 v2.41.2
+	github.com/onsi/gomega v1.47.8
 	github.com/russross/blackfriday v1.6.0
 	golang.org/x/lint v0.0.0-20241112194109-818c5a804067
 	gopkg.in/yaml.v2 v2.4.0
 )
 
 require (
-	code.cloudfoundry.org/clock v1.101.0 // indirect
+	code.cloudfoundry.org/clock v1.102.0 // indirect
 	code.cloudfoundry.org/tlsconfig v0.69.0 // indirect
 	github.com/BurntSushi/toml v1.6.0 // indirect
 	github.com/Masterminds/semver/v3 v3.5.0 // indirect
@@ -30,14 +30,14 @@ require (
 	github.com/cloudfoundry/bosh-agent/v2 v2.942.0 // indirect
 	github.com/cloudfoundry/go-socks5 v0.0.0-20250423223041-4ad5fea42851 // indirect
 	github.com/cloudfoundry/gosigar v1.3.134 // indirect
-	github.com/cloudfoundry/socks5-proxy v0.2.202 // indirect
+	github.com/cloudfoundry/socks5-proxy v0.2.203 // indirect
 	github.com/codegangsta/inject v0.0.0-20150114235600-33e0aa1cb7c0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/google/nftables v0.3.0 // indirect
-	github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b // indirect
+	github.com/google/pprof v0.0.0-20261230204839-d7239a2d8d7f // indirect
 	github.com/gorilla/css v1.0.1 // indirect
 	github.com/jpillora/backoff v1.1.0 // indirect
 	github.com/mdlayher/netlink v1.11.2 // indirect
